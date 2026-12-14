@@ -102,10 +102,14 @@ export class MemoryFileSystem implements FileSystemPort {
 
   async mkdir(path: string): Promise<Result<void, AppError>> {
     const normalized = this.normalize(path);
+    // A POSIX absolute path must keep its leading slash: readDir and the
+    // production port both work with resolve()'d absolute paths. Dropping it
+    // here makes the directory invisible on Linux and macOS.
+    const absolute = normalized.startsWith('/');
     let cursor = '';
     for (const part of normalized.split('/')) {
       if (part === '') continue;
-      cursor = cursor === '' ? part : `${cursor}/${part}`;
+      cursor = cursor === '' ? (absolute ? `/${part}` : part) : `${cursor}/${part}`;
       this.directories.add(cursor);
     }
     return ok(undefined);

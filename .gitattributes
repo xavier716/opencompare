@@ -1,0 +1,10 @@
+# One line-ending rule for every platform. Prettier's format:check runs in CI
+# on Windows, Linux and macOS; CRLF checkouts on Windows would fail it.
+* text=auto eol=lf
+
+# Sample fixtures and build assets must never be normalised.
+*.png binary
+*.ico binary
+*.xlsx binary
+*.zip binary
+*.bin binary
