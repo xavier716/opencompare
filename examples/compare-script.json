@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "op": "text",
+      "name": "文本差异",
+      "left": "demo/left.txt",
+      "right": "demo/right.txt",
+      "rules": { "ignoreCase": false, "whitespace": "none" }
+    },
+    {
+      "op": "folders",
+      "name": "目录差异",
+      "left": "demo/left",
+      "right": "demo/right"
+    },
+    {
+      "op": "table",
+      "name": "CSV 表格差异",
+      "left": "demo/left.csv",
+      "right": "demo/right.csv"
+    },
+    {
+      "op": "image",
+      "name": "图片像素差异",
+      "left": "demo/left.png",
+      "right": "demo/right.png"
+    },
+    {
+      "op": "archive",
+      "name": "压缩包差异",
+      "left": "demo/left.zip",
+      "right": "demo/right.zip"
+    },
+    {
+      "op": "sync-plan",
+      "name": "同步计划（预览）",
+      "left": "demo/left",
+      "right": "demo/right",
+      "direction": "leftToRight"
+    },
+    {
+      "op": "report",
+      "name": "生成 HTML 报告",
+      "path": "demo/opencompare-script-report.html"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+dist-packages/
+dist-packages-*/
+dist-release-*/
+_stale-release-*/
+.verify*/
+.shots/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.vscode/
+.idea/
